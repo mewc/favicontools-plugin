@@ -1,0 +1,11 @@
+{
+  "name": "favicontools",
+  "displayName": "Favicon & App Icons",
+  "version": "2.1.0",
+  "description": "Check any website's favicon setup and generate a complete favicon and app-icon set (ICO, PNG, Apple touch, PWA icons, manifest and head tags) from a logo, URL, emoji or text.",
+  "author": { "name": "favicontools", "url": "https://favicontools.com" },
+  "homepage": "https://favicontools.com/mcp",
+  "repository": "https://github.com/mewc/favicontools-plugin",
+  "license": "MIT",
+  "keywords": ["favicon", "app icon", "apple touch icon", "pwa", "web manifest"]
+}

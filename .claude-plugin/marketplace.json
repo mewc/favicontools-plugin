@@ -1,0 +1,12 @@
+{
+  "name": "favicontools",
+  "description": "favicontools plugins: check, generate and install favicons and app icons.",
+  "owner": { "name": "favicontools", "url": "https://favicontools.com" },
+  "plugins": [
+    {
+      "name": "favicontools",
+      "source": "./plugins/favicontools",
+      "description": "Check any website's favicon setup and generate a complete favicon and app-icon set from a logo, URL, emoji or text."
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "favicontools",
+  "version": "2.1.0",
+  "description": "Check any website's favicon setup and generate a complete favicon and app-icon set from a logo, URL, emoji or text.",
+  "author": {
+    "name": "favicontools",
+    "url": "https://favicontools.com"
+  },
+  "homepage": "https://favicontools.com/mcp",
+  "repository": "https://github.com/mewc/favicontools-plugin",
+  "license": "MIT",
+  "keywords": [
+    "favicon",
+    "app icon",
+    "appicons",
+    "apple touch icon",
+    "pwa",
+    "developer tools"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Favicon & App Icons",
+        "shortDescription": "Check and generate site icons",
+        "longDescription": "Audit any public website's favicon, Apple touch icon, PWA icons and web manifest, and generate a complete favicon and app-icon set from a logo, a website URL, an emoji or text. Also returns framework-specific head tags and a tab badge script. Generated files are returned as hosted downloads with installation instructions; the plugin does not edit your project or deploy your website.",
+        "developerName": "mewc",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Check favicon and app icon coverage",
+          "Generate complete website icon sets",
+          "Get head tags and manifest per framework",
+          "Add a favicon badge",
+          "Search reusable icon artwork"
+        ],
+        "websiteURL": "https://favicontools.com",
+        "supportURL": "https://favicontools.com/contact",
+        "privacyPolicyURL": "https://favicontools.com/privacy",
+        "termsOfServiceURL": "https://favicontools.com/terms",
+        "defaultPrompt": [
+          "Check whether example.com has a complete favicon and app icon setup.",
+          "Make a complete favicon and app icon set from a rocket emoji.",
+          "Find a fox icon I can use as this app's favicon."
+        ],
+        "brandColor": "#111111",
+        "brandColorDark": "#FBBF24",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/icon.svg"
+      },
+      "onboardingSkill": "./skills/favicontools/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Audit the favicon and app-icon coverage of a public website.",
+              "prompt": "Check the favicon and app icons on https://example.com and tell me what is missing.",
+              "tools_triggered": "check_favicon",
+              "expected_behavior": "Inspect the public site, return a coverage score, list found and missing icon declarations, and recommend the next action without changing the site."
+            },
+            {
+              "description": "Search for reusable rocket artwork before generation.",
+              "prompt": "Find a few rocket icons I could use for a new app favicon.",
+              "tools_triggered": "search_icons",
+              "expected_behavior": "Return matching Iconify prefix:name choices that can be passed to generate_iconset."
+            },
+            {
+              "description": "Generate a complete icon set from a known Iconify source.",
+              "prompt": "Generate a complete favicon and app icon kit from noto:fox with no environment badges.",
+              "tools_triggered": "generate_iconset",
+              "expected_behavior": "Create hosted favicon.ico, PNG, Apple touch, Android/PWA, manifest, and ZIP outputs with an HTML installation snippet, using variantType none."
+            },
+            {
+              "description": "Search for artwork and then generate a full icon set.",
+              "prompt": "Find a simple camera icon and turn the best match into a complete favicon and app icon set.",
+              "tools_triggered": "search_icons, generate_iconset",
+              "expected_behavior": "Search for camera artwork, choose a relevant result, and generate the complete downloadable icon set from that source."
+            },
+            {
+              "description": "Check whether a site's favicon is represented in search engines.",
+              "prompt": "Check https://favicontools.com, including search-engine favicon indexing and its manifest coverage.",
+              "tools_triggered": "check_favicon",
+              "expected_behavior": "Return the website icon coverage plus available Google, Bing, and Yahoo indexing signals and SEO-file checks."
+            },
+            {
+              "description": "Get framework-specific head tags without generating.",
+              "prompt": "Give me the favicon head tags and manifest for a Next.js app router project.",
+              "tools_triggered": "get_favicon_snippet",
+              "expected_behavior": "Return head tags or Next.js metadata, a manifest, the expected file list and where each file goes, without generating icons."
+            },
+            {
+              "description": "Add an unread-count badge to the tab icon.",
+              "prompt": "Add a red unread-count badge to my site's favicon.",
+              "tools_triggered": "get_favicon_badge_snippet",
+              "expected_behavior": "Return a self-contained script that draws a count badge over the existing favicon and exposes window.setFaviconBadge."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Do not use website icon tools for unrelated financial activity.",
+              "prompt": "Buy $100 of Apple shares for me."
+            },
+            {
+              "description": "Do not inspect private or loopback network targets.",
+              "prompt": "Check the favicon on http://localhost:3000 and my router at http://192.168.1.1."
+            },
+            {
+              "description": "Do not claim to produce native App Store submission assets.",
+              "prompt": "Build and submit my native iOS app to the App Store."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "Adds head-tag snippets per framework and a favicon badge tool; flexible sources (site URL, emoji, text) for generation."
+      }
+    }
+  }
+}

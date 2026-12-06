@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "favicon-app-icons": {
+      "type": "http",
+      "url": "https://favicontools.com/api/mcp"
+    }
+  }
+}
